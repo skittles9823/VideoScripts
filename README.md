@@ -48,6 +48,17 @@ This repo contains various scripts I use to manage my video files.
   - The script will list the filename, track ID, track name, track language, and track type and output them as a csv in the terminal as well as save them to MKVCheck.csv.
   - Usage: `.\MKVCheck.ps1 -Path "everything search term"`
 
+- [MKVCheck (Linux/zsh)](./MKVCheck.zsh)
+  - Native Linux/zsh replacement for `MKVCheck.ps1`, using `find` instead of Everything/PSEverything.
+  - Requires `mkvmerge` and `jq`.
+  - Usage: `./MKVCheck.zsh --path "/media/videos"`
+
+- [MergeMKV (Linux/zsh)](./MergeMKV.zsh)
+  - Native Linux/zsh replacement for `mergeMKV.ps1`, using `find` instead of Everything/PSEverything.
+  - Requires `mkvmerge`, `jq`, `ffmpeg`, and `ffprobe`.
+  - Usage: `./MergeMKV.zsh --path "/media/videos" --subs Dialogue --audio jpn --lang ja`
+  - `--subs` matches the subtitle track name exactly, so `--subs English` selects only the track named `English`.
+
 ### Output:
 
 - [mergeMKV] Once a file is merged/muxed, the original will be deleted and the new will be renamed, if mkvmerge encounters any errors or warnings, the new file will be deleted and the original kept instead.
